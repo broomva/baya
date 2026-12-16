@@ -110,3 +110,9 @@ keeps the earlier receipt and shows which reviews need another look.
 
 Run `python3 -I evaluation/portable/verify.py` to [compare runners](evaluation/portable/README.md)
 after a worker commits its first result and exits before acknowledgment.
+
+## Evaluating retrieval
+
+Run `bun evaluation/retrieval/measure.ts` to compare exact, lexical and
+hybrid search. The [retrieval study](evaluation/retrieval/README.md) lists
+errors, local costs and the checks required before citing a passage.
