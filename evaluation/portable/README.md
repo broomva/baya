@@ -26,14 +26,18 @@ study digest before returning an existing row. The first worker exits with
 code 43 immediately after commit, before acknowledgment. Another process
 opens the same database, revalidates access and recovers that row. Both
 anchors run twice. Four planned attempts leave two rows and zero extra
-inserts. Four additional negative probes must return no receipt and leave
+inserts. SQLite triggers log every insert, update and delete on the receipt
+table. A replacement control detects two inserts even when one row survives.
+JSON comparisons preserve the distinction between false and zero. The pinned
+fraction oracle requires whole percentage points.
+Four additional negative probes must return no receipt and leave
 storage unchanged (conflicting anchor under one ID, denial, expiry, wrong revision).
 
 The harness checks the whole resumed output against the in-memory baseline,
 then compares the numeric fields against the CLI and independent oracle.
 A local snapshot runner also executed the Python command with exit 0.
 Both local command outputs for that verification had SHA-256
-`55fe1922180434b0c8ee8c288acc1a082eb552669d64d695ed30963d76f1bbfb`.
+`32288d8f73a4f2b47ddceda02bf524f808224d27c29769868f29c372f0f9f6d1`.
 
 ## Reading the prose
 

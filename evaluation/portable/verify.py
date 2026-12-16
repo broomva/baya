@@ -30,6 +30,23 @@ def invoke(*args, payload=None):
                           capture_output=True, timeout=10)
 
 
+def same(a, b):
+    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def initialize(db):
+    db.execute("CREATE TABLE effects (id TEXT PRIMARY KEY, digest TEXT, body TEXT)")
+    db.execute("CREATE TABLE audit (action TEXT, operation TEXT)")
+    for action in ("INSERT", "UPDATE", "DELETE"):
+        row = "OLD" if action == "DELETE" else "NEW"
+        db.execute(f"""CREATE TRIGGER log_{action} AFTER {action} ON effects
+                      BEGIN INSERT INTO audit VALUES ('{action}', {row}.id); END""")
+
+
+def writes(db):
+    return list(db.execute("SELECT action,operation FROM audit ORDER BY rowid"))
+
+
 def worker(path, crash):
     # Validate even on a hit. No stored output crosses a failed check.
     request = json.load(sys.stdin)
@@ -44,7 +61,6 @@ def worker(path, crash):
     db = sqlite3.connect(path)
     with db:
         db.execute("BEGIN IMMEDIATE")
-        db.execute("CREATE TABLE IF NOT EXISTS effects (id TEXT PRIMARY KEY, digest TEXT, body TEXT)")
         old = db.execute("SELECT digest,body FROM effects WHERE id=?", (key,)).fetchone()
         if old and old[0] != digest:
             raise SystemExit(42)
@@ -68,8 +84,11 @@ def expected(step, folder):
 
     changes = {k: 100 * (rate(v["after"]) - rate(v["before"])) for k, v in data.items()}
     delta = changes["news"] - changes["bulletins"]
+    if any(n.denominator != 1 for n in changes.values()):
+        raise ValueError("Fixture must use whole percentage points")
     result = json.loads(cli.stdout)
-    if result != dict(status="compared", changesPP=changes, differencePP=delta):
+    if not same(result, dict(status="compared", changesPP={k: int(v) for k, v in changes.items()},
+                             differencePP=int(delta))):
         raise ValueError("Independent arithmetic disagrees with CLI")
     direction = "rose by" if delta > 0 else "changed by"
     return result, f"News minus bulletins {direction} {delta} percentage points. Causes remain unknown."
@@ -77,6 +96,8 @@ def expected(step, folder):
 
 def verify(folder):
     path = Path(folder) / "effects.sqlite"
+    with sqlite3.connect(path) as db:
+        initialize(db)
     grant = flow["grant"]
     steps = flow["steps"]
     direct = invoke("bun", RUN)
@@ -115,18 +136,22 @@ def verify(folder):
 
     resumed = [attempt(steps[0]), attempt(steps[1])]
     snapshot = effects()
-    if attempt(steps[1]) != resumed[1] or effects() != snapshot or snapshot[:1] != committed:
+    if not same(attempt(steps[1]), resumed[1]) or effects() != snapshot or snapshot[:1] != committed:
         raise ValueError("Duplicate changed a receipt")
     stored = [json.loads(body) for _, body in snapshot]
-    if stored != resumed or resumed != baseline:
+    with sqlite3.connect(path) as db:
+        log = writes(db)
+    if log != [("INSERT", step["operation"]) for step in steps]:
+        raise ValueError("Unexpected effect history")
+    if not same(stored, resumed) or not same(resumed, baseline):
         raise ValueError("Restart changed receipts")
     prose = []
     for step, value in zip(steps, stored, strict=True):
         result, text = expected(step, folder)
-        if value["receipt"]["study"]["anchor"] != step["anchor"] or value["result"] != result:
+        if value["receipt"]["study"]["anchor"] != step["anchor"] or not same(value["result"], result):
             raise ValueError("Wrong window or result")
         prose.append([value["prose"], text])
-    print(json.dumps(dict(attempts=4, receipts=len(stored), duplicates=len(stored)-len(steps),
+    print(json.dumps(dict(attempts=4, receipts=len(stored), duplicates=len(log)-len(steps), writes=log,
                           differencesPP=[v["result"]["differencePP"] for v in stored],
                           rejected=rejected, prose=prose)))
 
