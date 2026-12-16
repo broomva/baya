@@ -40,7 +40,10 @@ function validate(calibration: Account[], holdout: Account[]) {
 			!calibration.some((row) => held.has(row.family)),
 		"Reserve one unseen family",
 	);
-	const accounts = [...calibration, ...holdout];
+	return validateAccounts([...calibration, ...holdout]);
+}
+
+function validateAccounts(accounts: Account[]) {
 	const seen = new Map<string, Account>();
 	const families = new Set<string>();
 	const texts = new Set<string>();
@@ -146,6 +149,33 @@ function summarize(rows: ReturnType<typeof pair>[]) {
 		support: families.filter((f) => endorsements.has(f) && !opposition.has(f)),
 		contested: families.filter((f) => endorsements.has(f) && opposition.has(f)),
 	};
+}
+
+// Replay one previously evaluated split without inferring a new holdout.
+export function checkSplit(rows: ReturnType<typeof pair>[]) {
+	const accounts = validateAccounts(rows.map((row) => row.account));
+	const model = sheet(
+		rows.map((row) => row.model),
+		rows.length,
+	);
+	const reviewer = sheet(
+		rows.map((row) => row.reviewer),
+		rows.length,
+	);
+	for (const [index, account] of accounts.entries()) {
+		const expected = pair(account, model, reviewer);
+		const row = rows[index];
+		check(expected.dissent === row.dissent, "Inconsistent dissent");
+		for (const role of ["model", "reviewer"] as const) {
+			check(
+				row[role].source === account.source &&
+					row[role].start === expected[role].start &&
+					row[role].end === expected[role].end,
+				"Invalid judgment reference",
+			);
+		}
+	}
+	return summarize(rows);
 }
 
 // Creation records must be independently authenticated by the caller.

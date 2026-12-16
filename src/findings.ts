@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { evaluate } from "../evaluation/lineage/evaluate";
+import { checkSplit, type evaluate } from "../evaluation/lineage/evaluate";
 import { type Discovery, discover, type Plan } from "./discovery";
 import { type Access, RunLedger, type RunReceipt } from "./observations";
 import { type Receipt, replay } from "./replay";
@@ -110,6 +110,23 @@ function verify(input: Evidence, access: Access): Evidence {
 	if (study.protocol === "interpretation/v1") {
 		if (!Array.isArray(rows) || digest(rows) !== study.parameters.rowsDigest)
 			throw new Error("Missing or altered judgments");
+		const split = checkSplit(rows);
+		const sources = new Map(study.sources.map((s) => [s.source, s.revision]));
+		const excluded = new Set(study.exclusions);
+		const o = study.observation;
+		if (
+			rows.length !== sources.size ||
+			rows.some(
+				({ account: a }) =>
+					sources.get(a.source) !== a.revision ||
+					excluded.has(a.source) !== (a.relation === "copy"),
+			) ||
+			excluded.size !== rows.length - split.denominator ||
+			o.kind !== "observed" ||
+			o.denominator !== split.denominator ||
+			o.count !== split.disagreements.either
+		)
+			throw new Error("Inconsistent interpretation receipt");
 	} else if (rows !== undefined) throw new Error("Unexpected judgments");
 	return {
 		receipt: {

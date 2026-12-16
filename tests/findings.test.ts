@@ -219,6 +219,34 @@ test("lineage keeps both judgments and copy exclusions, rejects edited answers",
 	expect(output.findings.summary.value).toMatchObject({
 		excluded: [{ id: "lineage", source: "mirror" }],
 	});
+	const inconsistent = structuredClone(rows);
+	inconsistent[0].dissent = !inconsistent[0].dissent;
+	for (const bad of [[], inconsistent, rows.slice(1)]) {
+		const forged = new RunLedger().run(
+			"bad",
+			{
+				...receipt.study,
+				parameters: {
+					...receipt.study.parameters,
+					rowsDigest: new Bun.CryptoHasher("sha256")
+						.update(JSON.stringify(bad))
+						.digest("hex"),
+				},
+			},
+			grant,
+		);
+		expect(() =>
+			g.run({ lineage: { receipt: forged, rows: bad } }, { lineage: grant }),
+		).toThrow();
+	}
+	const includedCopy = new RunLedger().run(
+		"included-copy",
+		{ ...receipt.study, exclusions: [] },
+		grant,
+	);
+	expect(() =>
+		g.run({ lineage: { receipt: includedCopy, rows } }, { lineage: grant }),
+	).toThrow("Inconsistent interpretation receipt");
 	const edited = structuredClone(rows);
 	edited[0].reviewer.stance = "oppose";
 	expect(() =>
