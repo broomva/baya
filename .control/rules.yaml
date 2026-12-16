@@ -1,0 +1,44 @@
+version: 1
+class_threshold: 2
+rules:
+  - id: local-only
+    rule: Reject direct package publication, check bypass and force push commands in Bash tool requests.
+    source: METALAYER.md
+    level: hook
+    runs_in: [harness]
+    enforcer:
+      path: scripts/gate.py
+      registered: { event: PreToolUse, tools: [Bash], scope: project }
+    proofs:
+      - from: Synthetic release attempt
+        event: { tool_name: Bash, tool_input: { command: "bun publish" } }
+        expect_reason: publication
+      - from: Synthetic force push
+        event:
+          {
+            tool_name: Bash,
+            tool_input: { command: "git push --force origin main" },
+          }
+        expect_reason: force push
+      - from: Synthetic check bypass
+        event:
+          { tool_name: Bash, tool_input: { command: "git commit --no-verify" } }
+        expect_reason: check bypass
+      - from: Short commit bypass
+        event:
+          { tool_name: Bash, tool_input: { command: "git commit -n -m test" } }
+        expect_reason: check bypass
+    controls:
+      - why: Local tests are permitted
+        event: { tool_name: Bash, tool_input: { command: "bun test" } }
+      - why: A feature branch may be submitted for review
+        event:
+          {
+            tool_name: Bash,
+            tool_input: { command: "git push origin feat/example" },
+          }
+    canary:
+      {
+        none: "Only synthetic hook events have been exercised",
+        ticket: "local-only",
+      }

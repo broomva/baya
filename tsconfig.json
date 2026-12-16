@@ -1,0 +1,11 @@
+{
+	"compilerOptions": {
+		"strict": true,
+		"module": "Preserve",
+		"target": "ESNext",
+		"types": ["bun"],
+		"resolveJsonModule": true,
+		"skipLibCheck": true
+	},
+	"include": ["src", "tests", "examples"]
+}

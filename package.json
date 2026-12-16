@@ -1,0 +1,20 @@
+{
+	"name": "baya",
+	"private": true,
+	"type": "module",
+	"exports": "./src/replay.ts",
+	"license": "MIT",
+	"scripts": {
+		"check": "biome check . && tsc --noEmit && bun test",
+		"replay": "bun src/cli.ts",
+		"autonomy": "python3 -I scripts/autonomy.py",
+		"governance": "bash scripts/governance.sh",
+		"security": "bun audit --audit-level=high && gitleaks git --redact .",
+		"demo": "bun examples/flow.ts"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@types/bun": "1.4.5",
+		"typescript": "7.0.2"
+	}
+}

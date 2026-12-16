@@ -1,0 +1,10 @@
+{
+	"news": {
+		"before": { "hits": 10, "total": 50 },
+		"after": { "hits": 25, "total": 50 }
+	},
+	"bulletins": {
+		"before": { "hits": 6, "total": 30 },
+		"after": { "hits": 9, "total": 30 }
+	}
+}

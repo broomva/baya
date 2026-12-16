@@ -1,0 +1,23 @@
+source_roots:
+  - src
+  - scripts
+  - examples
+features:
+  replay:
+    paths:
+      - src/**
+    verify_cmd: bun run check
+    surface: library and command line
+    evidence_kind: tests
+  study:
+    paths:
+      - examples/**
+    verify_cmd: bun run autonomy
+    surface: synthetic study
+    evidence_kind: tests
+  controls:
+    paths:
+      - scripts/**
+    verify_cmd: bun run governance
+    surface: repository checks
+    evidence_kind: tests

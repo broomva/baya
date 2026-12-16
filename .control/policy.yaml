@@ -1,0 +1,54 @@
+version: "1.1"
+profile: governed
+runtime:
+  external_effects: false
+  invocations_per_command: 1
+gates:
+  hard:
+    - id: local-research
+      rule: Keep replay offline. No delivery, provider calls or untrusted instructions.
+    - id: review
+      rule: Work on a branch. No direct changes to main or bypassing checks.
+    - id: publication
+      rule: No package publication, deployment or external research without owner authorization.
+auto_merge:
+  enabled: true
+  merge_method: squash
+  delete_branch: true
+  default_action: notify
+  rules: []
+  gates:
+    review_bots: [coderabbitai, copilot-pull-request-reviewer]
+    p20:
+      pass_score: 7
+      max_loc: 200
+      max_files: 1
+      public_api_paths:
+        [
+          "src/**",
+          "scripts/**",
+          ".control/**",
+          ".agents/**",
+          ".github/**",
+          ".claude/**",
+        ]
+    governance:
+      paths:
+        [
+          AGENTS.md,
+          CLAUDE.md,
+          METALAYER.md,
+          .control/policy.yaml,
+          .control/rules.yaml,
+          .control/rcs-parameters.toml,
+          .github/workflows/check.yml,
+          .claude/settings.json,
+        ]
+      required_strata: [A, B, C]
+      required_checks: [check, security, autonomy, stability-check]
+ci_watch:
+  enabled: true
+  max_concurrent_prs: 1
+ci_heal:
+  enabled: false
+  max_attempts: 0
