@@ -105,3 +105,8 @@ family-level support and a separate held-out disagreement rate.
 Run `bun run findings` to trace how a revised news count changes the library
 contrast from +20 percentage points to zero. The [finding graph](docs/findings.md)
 keeps the earlier receipt and shows which reviews need another look.
+
+## Replaying after interruption
+
+Run `python3 -I evaluation/portable/verify.py` to [compare runners](evaluation/portable/README.md)
+after a worker commits its first result and exits before acknowledgment.
