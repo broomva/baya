@@ -1,0 +1,42 @@
+[
+	{
+		"source": "notice",
+		"revision": "1",
+		"quote": "We support opening the garden at dawn.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The narrator supports the idea without claiming authorship."
+	},
+	{
+		"source": "reprint",
+		"revision": "2",
+		"quote": "We support opening the garden at dawn.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The same statement is repeated without new provenance."
+	},
+	{
+		"source": "update",
+		"revision": "1",
+		"quote": "The committee supports dawn opening. We take no position.",
+		"stance": "report",
+		"origin": null,
+		"reason": "The narrator explicitly withholds a position."
+	},
+	{
+		"source": "letter",
+		"revision": "1",
+		"quote": "A reader writes, “Open at dawn.” We oppose opening the garden at dawn.",
+		"stance": "oppose",
+		"origin": null,
+		"reason": "The reader and narrator disagree. Neither is established as originator."
+	},
+	{
+		"source": "fragment",
+		"revision": "3",
+		"quote": "The earliest surviving scrap reads: “Dawn opening, perhaps.” Author unknown.",
+		"stance": "unclear",
+		"origin": null,
+		"reason": "The speaker is missing and a surviving fragment cannot establish priority."
+	}
+]
