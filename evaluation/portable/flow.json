@@ -1,0 +1,14 @@
+{
+	"protocol": "hours/v1",
+	"steps": [
+		{ "operation": "early", "anchor": "2025-01-02T00:00:00Z", "hits": 25 },
+		{ "operation": "late", "anchor": "2025-01-09T00:00:00Z", "hits": 15 }
+	],
+	"grant": {
+		"allowed": true,
+		"scope": "synthetic",
+		"revisions": { "notices": "r1" },
+		"now": "2025-02-02T00:00:00Z",
+		"expiresAt": "2025-02-03T00:00:00Z"
+	}
+}

@@ -26,3 +26,6 @@ When the contract changes, update the example, tests and index together.
 
 [Finding graph](findings.md) → [correction replay](../examples/findings.ts)
 → [operators](../src/findings.ts) → [revision controls](../tests/findings.test.ts).
+
+[Portability study](../evaluation/portable/README.md) → [flow](../evaluation/portable/flow.json)
+→ [independent driver](../evaluation/portable/verify.py) → [restart test](../tests/portable.test.ts).
