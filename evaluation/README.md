@@ -7,14 +7,29 @@ a recommendation in quotation marks as the narrator's own view.
 
 ## Coverage review
 
-The original assess-windows rubric covers eligibility, coding, comparable
-periods, missing counts and limits on causal conclusions. It leaves earlier
-exposure, common origin and speaker attribution implicit. A review of 128
-skill files in the public skills catalog also considered nearby approaches.
-Checkable structures verification, Checkit handles intake, Citable addresses
-citation, and Skillify describes how to extract a skill. None of those reviewed
-rubrics supplies this joint judgment. The candidate extends the existing
-skill in place. The inventory was a targeted search, not proof of absence.
+The [original rubric](https://github.com/broomva/baya/blob/4a5c44b899f6579917a1ccde17964e67923165b5/.agents/skills/assess-windows/SKILL.md)
+covers eligibility, coding, comparable periods, missing counts and limits
+on causal conclusions. It leaves earlier exposure, common origin and
+speaker attribution implicit.
+
+I searched the [public catalog revision](https://github.com/broomva/skills/tree/d036d53697df4cf000d91b7f9171d8c58bc05512)
+for quotation, endorsement, baseline contamination and window comparability.
+To reproduce the inventory of 128 skill files in that repository, run
+
+```sh
+revision=d036d53697df4cf000d91b7f9171d8c58bc05512
+git ls-tree -r --name-only "$revision" | grep -Ec '(^|/)SKILL[.]md$'
+git grep -inE 'quotation|endorsement|baseline contamination|comparable windows|window comparability|assess-windows' "$revision" -- '*SKILL.md'
+```
+
+The literal matches concerned quotation formatting. I also checked nearby
+skills by purpose. [Checkable](https://github.com/broomva/skills/blob/d036d53697df4cf000d91b7f9171d8c58bc05512/skills/governance/checkable/SKILL.md)
+structures verification, [Checkit](https://github.com/broomva/skills/blob/d036d53697df4cf000d91b7f9171d8c58bc05512/skills/research/checkit/SKILL.md)
+handles intake, [Citable](https://github.com/broomva/skills/blob/d036d53697df4cf000d91b7f9171d8c58bc05512/skills/publishing/citable/SKILL.md)
+addresses citation, and [Skillify](https://github.com/broomva/skills/blob/d036d53697df4cf000d91b7f9171d8c58bc05512/skills/tooling/skillify/SKILL.md)
+describes skill extraction. None of these four descriptions supplied the
+joint judgment. This targeted search can miss synonyms. The candidate
+extends the existing skill in place.
 
 ## Repeat the assessment
 
