@@ -33,13 +33,22 @@ export function score(answers: unknown) {
 
 if (import.meta.main) {
 	const files = process.argv.slice(2);
-	if (files.length === 0) {
-		console.error("Supply at least one local JSON answer sheet");
+	if (files.length !== 2) {
+		console.error("Supply two independent local JSON answer sheets");
 		process.exit(2);
 	}
-	for (const file of files) {
-		const result = score(JSON.parse(readFileSync(file, "utf8")));
-		console.log(JSON.stringify(result));
-		if (result.status === "hold") process.exitCode = 1;
-	}
+	const sheets = files.map((file) => JSON.parse(readFileSync(file, "utf8")));
+	const results = sheets.map(score);
+	const duplicate = Object.keys(key).every(
+		(id) => sheets[0]?.[id]?.uncertainty === sheets[1]?.[id]?.uncertainty,
+	);
+	const hold = duplicate || results.some((result) => result.status === "hold");
+	console.log(
+		JSON.stringify({
+			status: hold ? "hold" : "eligible-for-review",
+			duplicate,
+			results,
+		}),
+	);
+	if (hold) process.exitCode = 1;
 }

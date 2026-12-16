@@ -25,6 +25,15 @@ The difference is now zero. Omit that window and Baya reports
 `{"status":"withheld","missing":["news.after"]}`. A gap cannot establish zero.
 These counts describe coverage. They cannot explain why it changed.
 
+## Assess the comparison
+
+The [window assessment](evaluation/README.md) tests a judgment that arithmetic
+cannot settle. Did an earlier announcement already affect the baseline?
+Replay the two synthetic assessments with
+`bun evaluation/score.ts evaluation/first.json evaluation/second.json`.
+Run `python3 -I evaluation/verify.py` to check the pinned inputs independently.
+Both commands work offline. Python 3 is also required for the full test suite.
+
 ## Replay your own counts
 
 Use the shape in [hours.json](examples/hours.json). Each window records

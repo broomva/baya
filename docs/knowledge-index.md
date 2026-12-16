@@ -2,6 +2,8 @@
 
 - [Study question and examples](../README.md) explain the public contract.
 - [Window assessment](../.agents/skills/assess-windows/SKILL.md) guides judgment.
+- [Promotion test](../evaluation/README.md) records the rubric, blind cases,
+  counterexamples, two assessments and limits of the result.
 - [Counts](../examples/hours.json) feed [replay](../src/replay.ts). The
   [CLI](../src/cli.ts) reads one local file. The [flow](../examples/flow.ts)
   supplies the original, correction and gap in order.

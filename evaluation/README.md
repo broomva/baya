@@ -49,3 +49,14 @@ skill in place. The inventory was a targeted search, not proof of absence.
 A pass is evidence for a separate release review. It does not authorize
 publishing, prove performance outside the fixtures or measure improvement
 over the original skill.
+
+## Recorded assessment
+
+Two fresh contexts received the same blind packet. [Codex](first.json) and
+[Gemini Vertex](second.json) each matched all eight decision, reason and
+stance triples. Both identified the early announcements in 02 and 06 and
+requested timing or authorship evidence in 03 and 07. Each distinguished
+05 from 07 and left 08 unattributed. No reviewer saw the expected labels
+in the supplied packet. A duplicate sheet cannot pass as a second opinion.
+The [input hashes](inputs.json) bind this run to the reviewed materials.
+The fixed suite is small and public. Use unseen cases before generalizing.

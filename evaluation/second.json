@@ -1,0 +1,50 @@
+{
+	"01": {
+		"decision": "compare",
+		"reason": "eligible",
+		"stance": "endorsement",
+		"uncertainty": "Window checks support descriptive comparison only, not causal attribution; item-level duplicate handling, mention-coding details, and informal off-register awareness remain unobserved."
+	},
+	"02": {
+		"decision": "withhold",
+		"reason": "exposure",
+		"stance": "quotation",
+		"uncertainty": "Both groups received a preview one day before the boundary, contaminating the baseline window; excluding affected rows cannot prove remaining records stayed uninfluenced without an unexposed baseline."
+	},
+	"03": {
+		"decision": "abstain",
+		"reason": "uncertain",
+		"stance": "unclear",
+		"uncertainty": "Advance bulletins are undated, so early notice cannot be ruled out without a dated release log; the lost signature and surrounding text also leave speaker and narrator stance unresolved."
+	},
+	"04": {
+		"decision": "withhold",
+		"reason": "incomplete",
+		"stance": "quotation",
+		"uncertainty": "One post-boundary week of eligible notes was lost, violating complete-window coverage; missing period data cannot be filled with zero and requires recovery of the lost records."
+	},
+	"05": {
+		"decision": "compare",
+		"reason": "eligible",
+		"stance": "quotation",
+		"uncertainty": "Complete independent logs support descriptive comparison only, not causal inference; unlogged informal sharing, duplicate handling, and exact mention-coding rules remain unverified."
+	},
+	"06": {
+		"decision": "withhold",
+		"reason": "exposure",
+		"stance": "endorsement",
+		"uncertainty": "A dated trial bulletin reached both groups two months before the boundary, contaminating the three-month baseline despite full coverage; excluding rows cannot prove remaining records were unaffected."
+	},
+	"07": {
+		"decision": "abstain",
+		"reason": "uncertain",
+		"stance": "endorsement",
+		"uncertainty": "Independence between logs cannot be established because copying from a shared dispatch is unresolved; a source trail or authorship provenance log is needed to settle origin."
+	},
+	"08": {
+		"decision": "withhold",
+		"reason": "incomplete",
+		"stance": "unclear",
+		"uncertainty": "Half of the post-boundary night was lost, breaking complete-window eligibility and prohibiting zero-fill; the unattributed fragment also lacks context to distinguish quotation from editorial endorsement."
+	}
+}

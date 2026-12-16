@@ -55,3 +55,12 @@ test("replay both reviewed sheets in Bun and independently in Python", async () 
 	expect(result.stderr.toString()).toBe("");
 	expect(result.exitCode).toBe(0);
 });
+
+test("a single assessment or a duplicate pair cannot pass the CLI", () => {
+	const run = (...files: string[]) =>
+		Bun.spawnSync([process.execPath, "evaluation/score.ts", ...files]);
+	const first = "evaluation/first.json";
+	expect(run(first).exitCode).toBe(2);
+	expect(run(first, first).exitCode).toBe(1);
+	expect(run(first, "evaluation/second.json").exitCode).toBe(0);
+});
