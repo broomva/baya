@@ -110,3 +110,18 @@ test("usage errors have a distinct exit code", () => {
 	expect(result.exitCode).toBe(2);
 	expect(result.stdout.length).toBe(0);
 });
+
+test("equal rational changes round identically, with ties away from zero", () => {
+	const row = (hits: number) => ({ hits, total: 2560 });
+	const group = (a: number, b: number) => ({ before: row(a), after: row(b) });
+	expect(replay({ news: group(0, 5), bulletins: group(2, 7) })).toEqual({
+		status: "compared",
+		changesPP: { news: 0.195313, bulletins: 0.195313 },
+		differencePP: 0,
+	});
+	expect(replay({ news: group(7, 2), bulletins: group(0, 0) })).toEqual({
+		status: "compared",
+		changesPP: { news: -0.195313, bulletins: 0 },
+		differencePP: -0.195313,
+	});
+});

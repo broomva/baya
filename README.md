@@ -43,7 +43,8 @@ if (receipt.status === "compared") console.log(receipt.differencePP);
 ```
 
 Rates use each window's own denominator. Changes and their difference
-are independently rounded to six decimal places in percentage points.
+use exact fractions until the final conversion to percentage points. Each
+result rounds to six decimal places, with ties away from zero.
 
 ## How to extend a study
 

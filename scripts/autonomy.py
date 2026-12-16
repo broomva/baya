@@ -27,7 +27,8 @@ with tempfile.TemporaryDirectory() as folder:
         {"status": "compared", "changesPP": {"news": 10, "bulletins": 10}, "differencePP": 0},
         {"status": "withheld", "missing": ["news.after"]},
     ]
-    if [json.loads(line) for line in lines] != expected:
+    # JSON preserves the distinction between boolean false and numeric zero.
+    if lines != [json.dumps(row, separators=(",", ":")).encode() for row in expected]:
         raise SystemExit("Unexpected receipts")
     for _ in range(2):
         if run("src/cli.ts", "examples/hours.json") != lines[0] + b"\n":
