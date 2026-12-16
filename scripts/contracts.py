@@ -32,6 +32,8 @@ for name, command in commands.items():
                for step in job["steps"]):
         raise SystemExit(f"Missing required step for {name}")
 package = json.loads(Path("package.json").read_text())
-if not package["private"] or package.get("dependencies"):
+if package.get("private") is not True or any(
+    package.get(key) for key in ("dependencies", "optionalDependencies", "peerDependencies")
+):
     raise SystemExit("Keep package publication disabled and runtime dependency-free")
 print("Development contract verified")

@@ -9,3 +9,4 @@ python3 -I -B "$BSTACK_CORRECT" check
 bash "$BSTACK_ROOT/scripts/compute-lambda.sh" --strict --human --config=.control/rcs-parameters.toml
 python3 -I "$BSTACK_ROOT/scripts/feature_map_check.py" --base 0000000000000000000000000000000000000000
 python3 -I scripts/contracts.py
+python3 -I scripts/test_contracts.py
