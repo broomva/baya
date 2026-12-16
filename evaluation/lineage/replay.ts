@@ -55,6 +55,9 @@ const receipts = (["calibration", "holdout"] as const).map((split) => {
 			capturedAt: anchor,
 			parameters: {
 				split,
+				rowsDigest: createHash("sha256")
+					.update(JSON.stringify(selected))
+					.digest("hex"),
 				materialDigest: createHash("sha256")
 					.update(JSON.stringify(names.map((name) => pins[name])))
 					.digest("hex"),
@@ -79,4 +82,5 @@ const receipts = (["calibration", "holdout"] as const).map((split) => {
 		},
 	);
 });
-console.log(JSON.stringify({ report, receipts }));
+export const lineage = { report, receipts };
+if (import.meta.main) console.log(JSON.stringify(lineage));

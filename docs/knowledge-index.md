@@ -23,3 +23,6 @@ When the contract changes, update the example, tests and index together.
 
 [Interpretation v1](../evaluation/lineage/README.md) → [rubric](../evaluation/lineage/rubric.md)
 → [lineage evaluator](../evaluation/lineage/evaluate.ts) → [failure cases](../tests/lineage.test.ts).
+
+[Finding graph](findings.md) → [correction replay](../examples/findings.ts)
+→ [operators](../src/findings.ts) → [revision controls](../tests/findings.test.ts).
