@@ -29,3 +29,6 @@ When the contract changes, update the example, tests and index together.
 
 [Portability study](../evaluation/portable/README.md) → [flow](../evaluation/portable/flow.json)
 → [independent driver](../evaluation/portable/verify.py) → [restart test](../tests/portable.test.ts).
+
+[Retrieval study](../evaluation/retrieval/README.md) → [blinded judgments](../evaluation/retrieval/judgments.json)
+→ [measurements](../evaluation/retrieval/measure.ts) → [access controls](../tests/retrieval.test.ts).

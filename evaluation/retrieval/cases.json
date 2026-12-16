@@ -1,0 +1,30 @@
+{
+	"documents": {
+		"k4": "The library offers weekend returns through the east hatch.",
+		"e2": "The east hatch at the library closes for painting on Tuesday.",
+		"m9": "The garden allows bicycle parking by the south gate.",
+		"r5": "The orchard prohibits bicycle parking by the south gate.",
+		"j6": "The planetarium lends telescopes overnight.",
+		"u8": "The planetarium sells tickets for overnight shows.",
+		"a3": "The museum provides free admission on Fridays.",
+		"t1": "The museum charges admission on Saturdays.",
+		"c7": "The ferry accepts folding bicycles on board.",
+		"p2": "The ferry leaves from the west pier at sunrise.",
+		"n4": "The library offers weekend returns through the north hatch.",
+		"f6": "The garden prohibits skating on the pond."
+	},
+	"queries": {
+		"q1": "weekend returns",
+		"q2": "garden south gate bicycle parking",
+		"q3": "planetarium overnight telescope loans",
+		"q4": "museum free entry Fridays",
+		"q5": "ferry folding bikes",
+		"q6": "library east hatch Tuesday painting",
+		"q7": "garden allows skating on the pond",
+		"q8": "museum free admission Saturdays",
+		"q9": "telescope rental fees",
+		"q10": "boats depart west pier dawn",
+		"q11": "library weekend returns through the north hatch",
+		"q12": "orchard prohibits bicycle parking"
+	}
+}
