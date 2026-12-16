@@ -5,6 +5,8 @@ from pathlib import Path
 import yaml
 
 policy = yaml.safe_load(Path(".control/policy.yaml").read_text())
+if policy.get("ci_watch", {}).get("enabled") is not True or policy.get("ci_heal", {}).get("enabled") is not False:
+    raise SystemExit("Require explicit watch and repair policies")
 workflow = yaml.safe_load(Path(".github/workflows/check.yml").read_text())
 jobs = workflow["jobs"]
 commands = {

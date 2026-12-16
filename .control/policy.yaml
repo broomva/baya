@@ -46,3 +46,9 @@ auto_merge:
         ]
       required_strata: [A, B, C]
       required_checks: [check, security, autonomy, stability-check]
+ci_watch:
+  enabled: true
+  max_concurrent_prs: 1
+ci_heal:
+  enabled: false
+  max_attempts: 0

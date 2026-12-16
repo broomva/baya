@@ -6,8 +6,9 @@
   [CLI](../src/cli.ts) reads one local file. The [flow](../examples/flow.ts)
   supplies the original, correction and gap in order.
 - [Acceptance tests](../tests/replay.test.ts) define the receipt contract.
-- [Development controls](../METALAYER.md) describe permissions, verification
-  and how to resume interrupted work. [Feature map](../.control/feature-map.yaml)
+- [Development controls](../METALAYER.md) describe permissions and verification.
+  [Agent instructions](../AGENTS.md) explain how to resume interrupted work.
+  [Feature map](../.control/feature-map.yaml)
   links source paths to checks.
 
 When the contract changes, update the example, tests and index together.

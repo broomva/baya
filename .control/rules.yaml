@@ -24,6 +24,10 @@ rules:
         event:
           { tool_name: Bash, tool_input: { command: "git commit --no-verify" } }
         expect_reason: check bypass
+      - from: Short commit bypass
+        event:
+          { tool_name: Bash, tool_input: { command: "git commit -n -m test" } }
+        expect_reason: check bypass
     controls:
       - why: Local tests are permitted
         event: { tool_name: Bash, tool_input: { command: "bun test" } }

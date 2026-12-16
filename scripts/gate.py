@@ -14,6 +14,7 @@ except (KeyError, TypeError, ValueError):
 guards = {
     "package publication": r"\b(?:bun|npm|pnpm|yarn)\s+publish\b",
     "force push": r"\bgit\s+push\b[^;&|\n]*\s(?:-f\b|--force\b|\+\S)",
+    "commit check bypass": r"\bgit\s+commit\b[^;&|\n]*\s-n\b",
     "check bypass": r"\bgit\s+(?:push|commit)\b[^;&|\n]*\s--no-verify\b",
 }
 for reason, pattern in guards.items():
