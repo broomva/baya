@@ -20,3 +20,6 @@ When the contract changes, update the example, tests and index together.
 
 [Discovery guide](discovery.md) → [two-input example](../examples/discovery.ts)
 → [detector and alignment](../src/discovery.ts) → [controls](../tests/discovery.test.ts).
+
+[Interpretation v1](../evaluation/lineage/README.md) → [rubric](../evaluation/lineage/rubric.md)
+→ [lineage evaluator](../evaluation/lineage/evaluate.ts) → [failure cases](../tests/lineage.test.ts).

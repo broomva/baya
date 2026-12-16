@@ -15,7 +15,8 @@
 		"governance": "bash scripts/governance.sh",
 		"security": "bun audit --audit-level=high && gitleaks git --redact .",
 		"demo": "bun examples/flow.ts",
-		"discover": "bun examples/discovery.ts"
+		"discover": "bun examples/discovery.ts",
+		"lineage": "bun evaluation/lineage/replay.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",

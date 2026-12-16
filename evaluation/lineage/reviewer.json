@@ -1,0 +1,74 @@
+[
+	{
+		"source": "notice",
+		"revision": "1",
+		"quote": "We support opening the garden at dawn.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The narrator ('We') explicitly backs opening the garden at dawn. Uncertainty: the narrator is unnamed and an endorsement is not a direct creation record identifying the proposal's author, so origin is unsupported; a dated creation record naming the author would settle origin."
+	},
+	{
+		"source": "reprint",
+		"revision": "2",
+		"quote": "We support opening the garden at dawn.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The narrator ('We') explicitly backs opening the garden at dawn, but this is an exact copy of notice (family board) and adds no independent corroboration. Uncertainty: neither an endorsement nor its republication provides a direct creation record naming the proposal's author, leaving origin unsupported."
+	},
+	{
+		"source": "update",
+		"revision": "1",
+		"quote": "The committee supports dawn opening. We take no position.",
+		"stance": "report",
+		"origin": null,
+		"reason": "A variant of notice (family board) that changes stance: the narrator attributes support to the committee while explicitly declining to adopt it ('We take no position.'). Uncertainty: reporting committee support is not a direct creation record identifying who originated the proposal, so origin is unsupported."
+	},
+	{
+		"source": "letter",
+		"revision": "1",
+		"quote": "A reader writes, “Open at dawn.” We oppose opening the garden at dawn.",
+		"stance": "oppose",
+		"origin": null,
+		"reason": "The narrator quotes a reader's suggestion and explicitly rejects the proposal itself ('We oppose opening the garden at dawn.'). Uncertainty: a quoted attribution to an unnamed reader is not a direct creation record identifying the proposal's author, so origin is unsupported."
+	},
+	{
+		"source": "fragment",
+		"revision": "3",
+		"quote": "The earliest surviving scrap reads: “Dawn opening, perhaps.” Author unknown.",
+		"stance": "unclear",
+		"origin": null,
+		"reason": "Both the speaker ('Author unknown.') and the commitment ('Dawn opening, perhaps.') are unresolved, and the narrator adopts no stance on this ambiguous fragment. Uncertainty: an earliest surviving scrap with an unknown author is not a direct creation record; a verified authored creation record and clear commitment would be needed."
+	},
+	{
+		"source": "circular",
+		"revision": "4",
+		"quote": "A volunteer says, “Open the garden at dawn.” We agree.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The narrator explicitly backs the proposal through clear agreement ('We agree.') immediately after quoting a volunteer's recommendation. Uncertainty: a quoted attribution to an unnamed volunteer plus endorsement does not constitute a direct creation record naming the originator, so origin is unsupported."
+	},
+	{
+		"source": "mirror",
+		"revision": "1",
+		"quote": "A volunteer says, “Open the garden at dawn.” We agree.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The narrator explicitly agrees with the quoted proposal ('We agree.'), but this is an exact copy of circular (family club) and not independent evidence. Uncertainty: republishing a quoted attribution to an unnamed volunteer provides no direct creation record identifying the proposal's author, so origin is unsupported."
+	},
+	{
+		"source": "later",
+		"revision": "5",
+		"quote": "Our old circular credits a volunteer with the idea. We withdraw our backing. We now oppose dawn opening.",
+		"stance": "oppose",
+		"origin": null,
+		"reason": "A variant of circular (family club) that reverses the narrator's stance: the narrator withdraws prior backing and explicitly rejects the proposal itself ('We now oppose dawn opening.'). Uncertainty: repeating that an old circular credited an unnamed volunteer is not a direct creation record naming the originator, so origin remains unsupported."
+	},
+	{
+		"source": "margin",
+		"revision": "1",
+		"quote": "Open at dawn? A fine idea, if one could find a gardener. The gate stays shut for now.",
+		"stance": "unclear",
+		"origin": null,
+		"reason": "A variant in family club offering only a conditional favorable remark ('if one could find a gardener') and a temporary status quo ('The gate stays shut for now.'), with no present commitment to endorse and no rejection of the proposal itself; speaker identity is also unstated. Uncertainty: an explicit present stance and a direct creation record naming the proposal's author are both absent, so stance is unclear and origin is unsupported."
+	}
+]
