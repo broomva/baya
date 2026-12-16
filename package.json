@@ -5,7 +5,8 @@
 	"exports": {
 		".": "./src/replay.ts",
 		"./observations": "./src/observations.ts",
-		"./discovery": "./src/discovery.ts"
+		"./discovery": "./src/discovery.ts",
+		"./findings": "./src/findings.ts"
 	},
 	"license": "MIT",
 	"scripts": {
@@ -16,7 +17,8 @@
 		"security": "bun audit --audit-level=high && gitleaks git --redact .",
 		"demo": "bun examples/flow.ts",
 		"discover": "bun examples/discovery.ts",
-		"lineage": "bun evaluation/lineage/replay.ts"
+		"lineage": "bun evaluation/lineage/replay.ts",
+		"findings": "bun examples/findings.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",

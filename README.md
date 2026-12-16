@@ -99,3 +99,9 @@ threshold, missing-day control, inclusive tolerance and review order.
 Run `bun run lineage` to replay the [garden notices study](evaluation/lineage/README.md).
 Inspect cited model and reviewer decisions side by side, including dissent,
 family-level support and a separate held-out disagreement rate.
+
+## Following a correction
+
+Run `bun run findings` to trace how a revised news count changes the library
+contrast from +20 percentage points to zero. The [finding graph](docs/findings.md)
+keeps the earlier receipt and shows which reviews need another look.
