@@ -61,3 +61,12 @@ are independently rounded to six decimal places in percentage points.
 Run `bun install --frozen-lockfile` for development tools, then
 `bun run check` for Biome, TypeScript and the tests. CI runs the same commands.
 Keep examples synthetic. Licensed under [MIT](LICENSE).
+
+## Working with agents
+
+Start with [AGENTS.md](AGENTS.md) and the [project index](docs/knowledge-index.md).
+Use [the assessment skill](.agents/skills/assess-windows/SKILL.md) to decide
+whether a comparison is meaningful. Run `bun run demo` to see the evidence
+and `bun run autonomy` to check a fresh, dependency-free run with Python 3.
+The [control model](METALAYER.md) explains the four verification jobs,
+optional development tooling and permission boundaries.

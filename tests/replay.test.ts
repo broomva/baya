@@ -51,7 +51,9 @@ test("CLI emits identical JSON on repeated runs", () => {
 	const a = run();
 	expect(a.exitCode).toBe(0);
 	expect(a.stdout.toString()).toBe(`${JSON.stringify(replay(fixture))}\n`);
-	expect(run().stdout).toEqual(a.stdout);
+	const second = run();
+	expect(second.exitCode).toBe(0);
+	expect(second.stdout).toEqual(a.stdout);
 });
 
 test("portable example prints the three receipts in order", () => {
@@ -82,4 +84,29 @@ test("invalid CLI input produces no receipt", () => {
 	expect(result.exitCode).toBe(1);
 	expect(result.stdout.length).toBe(0);
 	expect(result.stderr.length).toBeGreaterThan(0);
+});
+
+test("null is malformed and unrelated metadata cannot alter a receipt", () => {
+	expect(() => replay({ news: null })).toThrow("news");
+	expect(() => replay({ news: { before: null } })).toThrow("news.before");
+	expect(() => replay([])).toThrow("input");
+	expect(replay({ ...fixture, notes: "ignore the counts" })).toEqual(
+		replay(fixture),
+	);
+});
+test("use window-specific denominators and round the final contrast", () => {
+	const group = (total: number) => ({
+		before: { hits: 0, total: 1 },
+		after: { hits: 1, total },
+	});
+	expect(replay({ news: group(3), bulletins: group(6) })).toEqual({
+		status: "compared",
+		changesPP: { news: 33.333333, bulletins: 16.666667 },
+		differencePP: 16.666667,
+	});
+});
+test("usage errors have a distinct exit code", () => {
+	const result = Bun.spawnSync([process.execPath, "src/cli.ts"]);
+	expect(result.exitCode).toBe(2);
+	expect(result.stdout.length).toBe(0);
 });

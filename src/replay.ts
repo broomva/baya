@@ -1,4 +1,4 @@
-type Receipt =
+export type Receipt =
 	| { status: "withheld"; missing: string[] }
 	| {
 			status: "compared";

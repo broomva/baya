@@ -1,0 +1,13 @@
+# Baya project index
+
+- [Study question and examples](../README.md) explain the public contract.
+- [Window assessment](../.agents/skills/assess-windows/SKILL.md) guides judgment.
+- [Counts](../examples/hours.json) feed [replay](../src/replay.ts). The
+  [CLI](../src/cli.ts) reads one local file. The [flow](../examples/flow.ts)
+  supplies the original, correction and gap in order.
+- [Acceptance tests](../tests/replay.test.ts) define the receipt contract.
+- [Development controls](../METALAYER.md) describe permissions, verification
+  and how to resume interrupted work. [Feature map](../.control/feature-map.yaml)
+  links source paths to checks.
+
+When the contract changes, update the example, tests and index together.
