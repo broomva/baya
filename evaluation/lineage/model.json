@@ -1,0 +1,74 @@
+[
+	{
+		"source": "notice",
+		"revision": "1",
+		"quote": "Garden notes. We support opening the garden at dawn.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The writers explicitly support dawn opening. They give no record of who devised it."
+	},
+	{
+		"source": "reprint",
+		"revision": "2",
+		"quote": "Garden notes. We support opening the garden at dawn.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The copied statement explicitly backs dawn opening. Republication adds no independent evidence of authorship."
+	},
+	{
+		"source": "update",
+		"revision": "1",
+		"quote": "Correction. The committee supports dawn opening. We take no position.",
+		"stance": "report",
+		"origin": null,
+		"reason": "The writers attribute support to the committee and expressly take no position. Committee support does not establish authorship."
+	},
+	{
+		"source": "letter",
+		"revision": "1",
+		"quote": "A reader writes, “Open at dawn.” We oppose opening the garden at dawn.",
+		"stance": "oppose",
+		"origin": null,
+		"reason": "The reader recommends opening at dawn, but the writers explicitly reject it. The quotation cannot establish who originated the proposal."
+	},
+	{
+		"source": "fragment",
+		"revision": "3",
+		"quote": "The earliest surviving scrap reads: “Dawn opening, perhaps.” Author unknown.",
+		"stance": "unclear",
+		"origin": null,
+		"reason": "The tentative words have no identified speaker or clear commitment. Survival of the scrap establishes no author for the proposal."
+	},
+	{
+		"source": "circular",
+		"revision": "4",
+		"quote": "A volunteer says, “Open the garden at dawn.” We agree.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The writers explicitly agree with the volunteer’s recommendation. Quoting the volunteer leaves authorship unverified."
+	},
+	{
+		"source": "mirror",
+		"revision": "1",
+		"quote": "A volunteer says, “Open the garden at dawn.” We agree.",
+		"stance": "endorse",
+		"origin": null,
+		"reason": "The copied account retains the writers’ explicit agreement. It supplies no independent creation record for the volunteer’s proposal."
+	},
+	{
+		"source": "later",
+		"revision": "5",
+		"quote": "Our old circular credits a volunteer with the idea. We withdraw our backing. We now oppose dawn opening.",
+		"stance": "oppose",
+		"origin": null,
+		"reason": "The writers withdraw support and explicitly oppose dawn opening. The old circular’s attribution lacks a direct creation record."
+	},
+	{
+		"source": "margin",
+		"revision": "1",
+		"quote": "Open at dawn? A fine idea, if one could find a gardener. The gate stays shut for now.",
+		"stance": "unclear",
+		"origin": null,
+		"reason": "Praise depends on finding a gardener. Keeping the gate shut for now leaves commitment to the proposal unresolved. No creation record identifies its author."
+	}
+]

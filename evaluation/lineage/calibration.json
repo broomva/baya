@@ -1,0 +1,42 @@
+[
+	{
+		"source": "notice",
+		"revision": "1",
+		"family": "board",
+		"relation": "root",
+		"parent": null,
+		"text": "Garden notes. We support opening the garden at dawn."
+	},
+	{
+		"source": "reprint",
+		"revision": "2",
+		"family": "board",
+		"relation": "copy",
+		"parent": "notice",
+		"text": "Garden notes. We support opening the garden at dawn."
+	},
+	{
+		"source": "update",
+		"revision": "1",
+		"family": "board",
+		"relation": "variant",
+		"parent": "notice",
+		"text": "Correction. The committee supports dawn opening. We take no position."
+	},
+	{
+		"source": "letter",
+		"revision": "1",
+		"family": "neighbors",
+		"relation": "root",
+		"parent": null,
+		"text": "A reader writes, “Open at dawn.” We oppose opening the garden at dawn."
+	},
+	{
+		"source": "fragment",
+		"revision": "3",
+		"family": "scrap",
+		"relation": "root",
+		"parent": null,
+		"text": "The earliest surviving scrap reads: “Dawn opening, perhaps.” Author unknown."
+	}
+]

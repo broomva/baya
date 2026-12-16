@@ -93,3 +93,9 @@ does not check access or infer coverage.
 Run `bun run discover` to find changes in a synthetic series before matching
 them to dated events. The [discovery guide](docs/discovery.md) explains the
 threshold, missing-day control, inclusive tolerance and review order.
+
+## Reviewing accounts and copies
+
+Run `bun run lineage` to replay the [garden notices study](evaluation/lineage/README.md).
+Inspect cited model and reviewer decisions side by side, including dissent,
+family-level support and a separate held-out disagreement rate.

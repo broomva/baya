@@ -1,0 +1,34 @@
+[
+	{
+		"source": "circular",
+		"revision": "4",
+		"family": "club",
+		"relation": "root",
+		"parent": null,
+		"text": "A volunteer says, “Open the garden at dawn.” We agree."
+	},
+	{
+		"source": "mirror",
+		"revision": "1",
+		"family": "club",
+		"relation": "copy",
+		"parent": "circular",
+		"text": "A volunteer says, “Open the garden at dawn.” We agree."
+	},
+	{
+		"source": "later",
+		"revision": "5",
+		"family": "club",
+		"relation": "variant",
+		"parent": "circular",
+		"text": "Our old circular credits a volunteer with the idea. We withdraw our backing. We now oppose dawn opening."
+	},
+	{
+		"source": "margin",
+		"revision": "1",
+		"family": "club",
+		"relation": "variant",
+		"parent": "later",
+		"text": "Open at dawn? A fine idea, if one could find a gardener. The gate stays shut for now."
+	}
+]

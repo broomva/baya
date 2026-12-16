@@ -1,0 +1,9 @@
+{
+	"rubric.md": "a51045cf506d18a61427fa6fdc4d3f920d98cb2eefaa5d29bab2dd2c05f2b1c8",
+	"../../.agents/skills/assess-windows/SKILL.md": "354b2c2e49610f2c625f11f25329d06bf2866d06affa2ce066ed0345221e3754",
+	"calibration.json": "183a2f419d5aab264f998f8a041db699cdee3a841972ecb57eb564deebb15ce0",
+	"holdout.json": "98ca98cef185dd390e63030b0c8ffd024c6c13e2da7351d9446bd46228742046",
+	"reference.json": "cbf3196f6e47d2b0f44c14a1239a367cc75c6db15f7488a2c46b0cc40ba5a9bf",
+	"model.json": "d432c075006d2e2419053c8b3d503352306cec41c83eb1388051c0496916e080",
+	"reviewer.json": "18310aac9afafc4235198e41b31adf5be2191ff1af902420cb91edd9da4f5fb7"
+}
