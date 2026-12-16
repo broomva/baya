@@ -188,6 +188,12 @@ function bundle(leaves: Map<string, Evidence>): Bundle {
 
 type Stored = { finding: Finding; leaves: Map<string, Evidence> };
 
+function checkSeries(entry: Stored, grants: Grants) {
+	if (entry.finding.operator !== "discovery/v1") return;
+	const access = grant(grants, entry.finding.parents[0].id);
+	for (const input of entry.leaves.values()) verify(input, access);
+}
+
 export class FindingGraph {
 	readonly #order: Definition[];
 	readonly #history = new Map<string, Stored>();
@@ -202,6 +208,15 @@ export class FindingGraph {
 		const entry = this.#history.get(version);
 		if (!entry) throw new Error("Unknown version");
 		for (const [id, input] of entry.leaves) verify(input, grant(grants, id));
+		const pending = new Set([entry]);
+		for (const item of pending) {
+			checkSeries(item, grants);
+			for (const parent of item.finding.parents) {
+				const ancestor = this.#history.get(parent.version);
+				if (!ancestor) throw new Error("Missing parent version");
+				pending.add(ancestor);
+			}
+		}
 		return structuredClone(entry.finding);
 	}
 
@@ -251,6 +266,7 @@ export class FindingGraph {
 				digest: evidence?.receipt.digest,
 			});
 			if (previous?.finding.version === version) {
+				checkSeries(previous, grants);
 				next.set(id, previous);
 				continue;
 			}

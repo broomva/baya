@@ -365,3 +365,32 @@ test("the offline graph demo composes replay, daily discovery and lineage", () =
 	});
 	expect(report.duplicate).toEqual({ recomputed: [], invalidated: [] });
 });
+
+test("cached discovery checks the series grant against later capture times", () => {
+	const graph = () =>
+		new FindingGraph([
+			...inputs,
+			{
+				id: "series",
+				operator: "discovery/v1",
+				parents: ids,
+				plan: { start: "2025-01-01", end: "2025-01-04", thresholdPP: 10 },
+			},
+			{ id: "report", operator: "bundle/v1", parents: ["series"] },
+		]);
+	const rows = sample();
+	rows.before = evidence(0, { capturedAt: "2025-01-01T00:00:00Z" });
+	const earlier = {
+		...grants,
+		before: { ...access, now: "2025-01-02T00:00:00Z" },
+	};
+	const g = graph();
+	const version = g.run(rows, grants).findings.report.version;
+	expect(() => graph().run(rows, earlier)).toThrow("time order");
+	expect(() => g.run(rows, earlier)).toThrow("time order");
+	expect(() => g.read(version, earlier)).toThrow("time order");
+	expect(() => g.review("report", version, "accepted", earlier)).toThrow(
+		"time order",
+	);
+	expect(g.run(rows, grants).recomputed).toEqual([]);
+});
