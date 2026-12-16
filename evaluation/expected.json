@@ -1,0 +1,10 @@
+{
+	"01": ["compare", "eligible", "endorsement"],
+	"02": ["withhold", "exposure", "quotation"],
+	"03": ["abstain", "uncertain", "unclear"],
+	"04": ["withhold", "incomplete", "quotation"],
+	"05": ["compare", "eligible", "quotation"],
+	"06": ["withhold", "exposure", "endorsement"],
+	"07": ["abstain", "uncertain", "endorsement"],
+	"08": ["withhold", "incomplete", "unclear"]
+}
