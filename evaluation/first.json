@@ -1,0 +1,50 @@
+{
+	"01": {
+		"decision": "compare",
+		"reason": "eligible",
+		"stance": "endorsement",
+		"uncertainty": "The register rules out previews and shared notices. The two-day windows support description only."
+	},
+	"02": {
+		"decision": "withhold",
+		"reason": "exposure",
+		"stance": "quotation",
+		"uncertainty": "Both groups saw the preview during the baseline. Its influence on the notes is unknown."
+	},
+	"03": {
+		"decision": "abstain",
+		"reason": "uncertain",
+		"stance": "unclear",
+		"uncertainty": "Dated delivery records would settle early notice. The missing context obscures who spoke."
+	},
+	"04": {
+		"decision": "withhold",
+		"reason": "incomplete",
+		"stance": "quotation",
+		"uncertainty": "One week of post-opening notes is missing. Its contents are unknown."
+	},
+	"05": {
+		"decision": "compare",
+		"reason": "eligible",
+		"stance": "quotation",
+		"uncertainty": "Separate logs support comparison over the three-month windows. The cause of any change remains unknown."
+	},
+	"06": {
+		"decision": "withhold",
+		"reason": "exposure",
+		"stance": "endorsement",
+		"uncertainty": "Both groups received the trial chart during the baseline. Its effect on later entries is unknown."
+	},
+	"07": {
+		"decision": "abstain",
+		"reason": "uncertain",
+		"stance": "endorsement",
+		"uncertainty": "Original drafts or a dispatch history could establish whether the logs share a source."
+	},
+	"08": {
+		"decision": "withhold",
+		"reason": "incomplete",
+		"stance": "unclear",
+		"uncertainty": "Half the second night is missing. The fragment lacks enough context to identify the speaker."
+	}
+}

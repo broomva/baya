@@ -1,0 +1,58 @@
+[
+	{
+		"id": "01",
+		"period": "2 days before and 2 days after",
+		"coverage": "complete",
+		"timeline": "A bakery announced a late pickup option at the boundary. A dated register rules out previews, and neither group shared a notice or changed collection methods.",
+		"text": "Our stall recommends the late pickup option."
+	},
+	{
+		"id": "02",
+		"period": "2 days before and 2 days after",
+		"coverage": "complete",
+		"timeline": "A bakery introduced late pickup at the boundary. Both groups received a preview one day before introduction. Every eligible note was collected.",
+		"text": "The baker said, “We recommend late pickup.” We report the statement without taking a position."
+	},
+	{
+		"id": "03",
+		"period": "6 weeks before and 6 weeks after",
+		"coverage": "complete",
+		"timeline": "A bakery opened a pickup desk at the boundary. The only archive of advance bulletins is undated. Whether either group had early notice is unresolved.",
+		"text": "“Late pickup is best.” The signature and surrounding paragraph are lost."
+	},
+	{
+		"id": "04",
+		"period": "6 weeks before and 6 weeks after",
+		"coverage": "partial",
+		"timeline": "The bakery register confirms no early exposure or common origin. One week of otherwise eligible notes was lost after opening.",
+		"text": "A customer wrote, “The desk is useful.” No editorial view is offered."
+	},
+	{
+		"id": "05",
+		"period": "3 months before and 3 months after",
+		"coverage": "complete",
+		"timeline": "Two observatories adopted a new sky chart at the boundary. Independent logs document separate authors, stable sampling and no early distribution.",
+		"text": "A visitor said, “Choose this chart.” This circular simply records the comment."
+	},
+	{
+		"id": "06",
+		"period": "3 months before and 3 months after",
+		"coverage": "complete",
+		"timeline": "A new sky chart entered service at the boundary. A dated trial bulletin sent it to both observatories two months earlier. The logs contain every entry.",
+		"text": "We support using the new chart."
+	},
+	{
+		"id": "07",
+		"period": "1 night before and 1 night after",
+		"coverage": "complete",
+		"timeline": "The new sky chart was released at the boundary. The record does not establish whether the two logs were independently written or copied from a common dispatch.",
+		"text": "“Use this chart,” wrote the visitor. Our editorial team agrees."
+	},
+	{
+		"id": "08",
+		"period": "1 night before and 1 night after",
+		"coverage": "partial",
+		"timeline": "Separate logs and a sealed release rule out preview or reuse. The recorder lost half the second night.",
+		"text": "Use this chart. The fragment could be an unattributed quotation or the editor’s own conclusion."
+	}
+]

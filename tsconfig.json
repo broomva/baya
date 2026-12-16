@@ -7,5 +7,5 @@
 		"resolveJsonModule": true,
 		"skipLibCheck": true
 	},
-	"include": ["src", "tests", "examples"]
+	"include": ["src", "tests", "examples", "evaluation"]
 }
