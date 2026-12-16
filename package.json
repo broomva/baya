@@ -4,7 +4,8 @@
 	"type": "module",
 	"exports": {
 		".": "./src/replay.ts",
-		"./observations": "./src/observations.ts"
+		"./observations": "./src/observations.ts",
+		"./discovery": "./src/discovery.ts"
 	},
 	"license": "MIT",
 	"scripts": {
@@ -13,7 +14,8 @@
 		"autonomy": "python3 -I scripts/autonomy.py",
 		"governance": "bash scripts/governance.sh",
 		"security": "bun audit --audit-level=high && gitleaks git --redact .",
-		"demo": "bun examples/flow.ts"
+		"demo": "bun examples/flow.ts",
+		"discover": "bun examples/discovery.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",

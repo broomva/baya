@@ -17,3 +17,6 @@ When the contract changes, update the example, tests and index together.
 
 [Observation contract](observations.md) → [synthetic study](../examples/study.ts)
 → [run ledger](../src/observations.ts) → [retry and coverage tests](../tests/observations.test.ts).
+
+[Discovery guide](discovery.md) → [two-input example](../examples/discovery.ts)
+→ [detector and alignment](../src/discovery.ts) → [controls](../tests/discovery.test.ts).

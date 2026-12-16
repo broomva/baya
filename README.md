@@ -87,3 +87,9 @@ optional development tooling and permission boundaries.
 its source revisions, permissions and measurement rules. Use this API before
 interpreting counts. The original arithmetic CLI accepts plain counts and
 does not check access or infer coverage.
+
+## Finding candidate breaks
+
+Run `bun run discover` to find changes in a synthetic series before matching
+them to dated events. The [discovery guide](docs/discovery.md) explains the
+threshold, missing-day control, inclusive tolerance and review order.
