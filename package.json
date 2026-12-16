@@ -2,7 +2,10 @@
 	"name": "baya",
 	"private": true,
 	"type": "module",
-	"exports": "./src/replay.ts",
+	"exports": {
+		".": "./src/replay.ts",
+		"./observations": "./src/observations.ts"
+	},
 	"license": "MIT",
 	"scripts": {
 		"check": "biome check . && tsc --noEmit && bun test",

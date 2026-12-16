@@ -71,3 +71,10 @@ whether a comparison is meaningful. Run `bun run demo` to see the evidence
 and `bun run autonomy` to check a fresh, dependency-free run with Python 3.
 The [control model](METALAYER.md) explains the four verification jobs,
 optional development tooling and permission boundaries.
+
+## Recording evidence
+
+[Typed observations and run receipts](docs/observations.md) pin a study to
+its source revisions, permissions and measurement rules. Use this API before
+interpreting counts. The original arithmetic CLI accepts plain counts and
+does not check access or infer coverage.

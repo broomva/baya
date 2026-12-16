@@ -12,3 +12,6 @@
   links source paths to checks.
 
 When the contract changes, update the example, tests and index together.
+
+[Observation contract](observations.md) → [synthetic study](../examples/study.ts)
+→ [run ledger](../src/observations.ts) → [retry and coverage tests](../tests/observations.test.ts).
