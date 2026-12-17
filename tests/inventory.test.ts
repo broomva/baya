@@ -676,3 +676,22 @@ test("malformed manifest and extra status payload cannot enter the journal", () 
 	registry.sources[0].expected = new Array(registry.windows.length);
 	expect(start).toThrow("manifest");
 });
+
+test("duplicate counts cannot turn a repeated page into evidence of exhaustion", () => {
+	const { start, page, grant, item } = setup();
+	for (const [a, b] of [
+		[[item], [item, item]],
+		[[item, item], [item]],
+	]) {
+		const first = advance(start(), page("one", a, "A"), grant);
+		const end = advance(first, page("two", b, null, "A"), grant);
+		const { rows, windows } = inspect(end, grant);
+		const row = rows[0];
+		expect(row.pageEnd).toBe(false);
+		expect(row.entries).toHaveLength(1);
+		expect(windows[0].decision).toBe("withhold");
+		expect(row.samples).toHaveLength(3);
+		expect(row.status).toBe("repeated");
+		expect(row.receipt.study.observation.kind).toBe("missing");
+	}
+});

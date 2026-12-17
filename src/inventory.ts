@@ -503,17 +503,15 @@ function fold(r: Registry, events: Event[], now: string) {
 			l.failures = 0;
 			for (const item of p.items) claim(source, item.id, window);
 			append(l, s, r, event, p.items);
-			// Ignore order and volatile metrics when detecting a repeated page.
-			const signature = hash(
-				p.items
-					.map((c) =>
-						c.record && label(c.record.body)
-							? ["body", c.id, normalize(c.record.body)]
-							: ["id", c.id],
-					)
-					.map((v) => JSON.stringify(v))
-					.sort(),
+			// Keep all samples above. Only distinct item/content pairs define a page.
+			const contents = new Set(
+				p.items.map(({ id, record }) =>
+					JSON.stringify(
+						record && label(record.body) ? [id, normalize(record.body)] : [id],
+					),
+				),
 			);
+			const signature = hash([...contents].sort());
 			if (p.next !== null && l.seen.includes(p.next)) l.stop = "cycle";
 			else if (p.items.length && l.contents.includes(signature))
 				l.stop = "repeated";
