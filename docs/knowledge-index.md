@@ -32,3 +32,7 @@ When the contract changes, update the example, tests and index together.
 
 [Retrieval study](../evaluation/retrieval/README.md) → [blinded judgments](../evaluation/retrieval/judgments.json)
 → [measurements](../evaluation/retrieval/measure.ts) → [access controls](../tests/retrieval.test.ts).
+
+[Source assessment](../.agents/skills/assess-sources/SKILL.md) → [backfill playbook](backfill.md)
+→ [inventory guide](inventory.md) → [one-step runner](../examples/inventory-step.ts)
+→ [coverage and restart tests](../tests/inventory.test.ts).
