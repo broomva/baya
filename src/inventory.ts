@@ -229,9 +229,14 @@ function validate(
 		return "identity";
 	if (x.author !== s.author) return "author";
 	if (!label(x.body)) return "body";
+	let t: number;
 	try {
-		const t = time(x.published);
+		t = time(x.published);
 		if (t < time(w.start) || t >= time(w.end) || t > time(at)) return "date";
+	} catch {
+		return "date";
+	}
+	try {
 		if (
 			x.metric !== undefined &&
 			(!Number.isFinite(x.metric.value) ||
@@ -240,7 +245,7 @@ function validate(
 		)
 			return "metric";
 	} catch {
-		return "date";
+		return "metric";
 	}
 	if (
 		(x.parent !== undefined && (!label(x.parent) || x.parent === x.id)) ||
@@ -317,6 +322,8 @@ function latest(l: Lane) {
 			});
 		}
 	}
+	// Retain every sample, but only resolved IDs can supply evidence or parents.
+	for (const id of unresolved) valid.delete(id);
 	return { valid, unresolved };
 }
 
@@ -486,7 +493,8 @@ function fold(r: Registry, events: Event[], now: string) {
 					.sort(),
 			);
 			if (p.next !== null && l.seen.includes(p.next)) l.stop = "cycle";
-			else if (l.contents.includes(signature)) l.stop = "repeated";
+			else if (p.items.length && l.contents.includes(signature))
+				l.stop = "repeated";
 			else if (p.next === null) {
 				l.stop = "end";
 				l.pageEnd = true;
@@ -666,14 +674,14 @@ export function inspect(state: Checkpoint, access: Access) {
 		const roots = rows.filter(
 			(x) => x.window === i && x.mirrorOf === null && x.status === "complete",
 		);
-		const texts = new Set<string>();
+		const texts = new Map<string, string>();
 		const answers = new Set<boolean>();
 		let duplicate = false;
 		for (const root of roots)
 			for (const item of root.entries) {
 				const key = normalize(item.record.body);
-				if (texts.has(key)) duplicate = true;
-				texts.add(key);
+				if (texts.has(key) && texts.get(key) !== root.source) duplicate = true;
+				texts.set(key, root.source);
 				requireThat(item.review, "Unreviewed");
 				answers.add(item.review.supports);
 			}

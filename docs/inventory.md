@@ -72,13 +72,13 @@ Use one writer. There is no built-in persistence or cross-writer locking.
   Consecutive `unavailable` attempts exhaust the route's retry allowance
   before fallback from a fresh cursor. No fallback from `restricted`.
   Request and partition caps bound the journal. The page size limit rejects
-  oversize inputs. Repeated normalized page contents or any cursor cycle
+  oversize inputs. Repeated nonempty normalized page contents or any cursor cycle
   stop that route without claiming exhaustion. Preserve every accepted page.
 - **Evidence.** Each observation retains source context, operation, capture
   time, original candidate and issue. Verification checks ID, revision,
   author, publication partition, body and any dated metric. Only explicit
   parent IDs resolved in the same partition give direct links. Unresolved
-  parents stay missing. Thread context alone gives no parent. Direct parent cycles are rejected. The highest
+  parents stay missing. Thread context alone gives no parent. Direct parent cycles are rejected. Unresolved IDs stay in samples but cannot count toward partial coverage or resolve parents. The highest
   verified item revision wins. Same-revision snapshots retain the review
   and newest metric independently of arrival order. Conflicting revisions,
   reviews or same-time metrics fail. Rebuild under a new registry revision
@@ -91,8 +91,8 @@ Use one writer. There is no built-in persistence or cross-writer locking.
   Observed zero counts actual nonmatches. A reviewed subset can be partial.
   An empty frame, unknown frame or missing page cannot establish zero.
   Inspect status alongside the [ledger observation](observations.md).
-  The window requires all roots, ignores mirrors and sends duplicate root
-  text or conflicting answers to review. No automatic majority rule.
+  The window requires all roots, ignores mirrors and sends duplicate text across
+  roots or conflicting answers to review. No automatic majority rule.
 - **Permission.** A caller supplies trusted time and permission for every
   pinned revision, even on identical retries. Status-only permission admits
   a restricted marker only. Denied access throws. The journal contains raw

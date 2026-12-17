@@ -386,6 +386,7 @@ test("stdin runner resumes in a fresh process, refuses expired grants without st
 			stdin: Buffer.from(JSON.stringify(input)),
 		});
 	}
+	expect(run({ registry, checkpoint: null, access: grant }).exitCode).toBe(1);
 	const result = run({ registry, access: grant, step: first });
 	expect(result.exitCode).toBe(0);
 	const { checkpoint } = JSON.parse(result.stdout.toString());
@@ -510,4 +511,84 @@ test("numeric source IDs require a revision map before reading or recording anyt
 		expect(() => advance(saved, request, denied)).toThrow("revision grant");
 		expect(() => inspect(saved, denied)).toThrow("revision grant");
 	}
+});
+
+test("unresolved revisions remain in samples but never count as partial coverage or parents", () => {
+	const { registry, grant, start, item, page, step } = setup();
+	registry.sources[0].expected[0] = ["notice", "extra"];
+	const broken = { ...item, record: { ...item.record, revision: 2, body: "" } };
+	const child = {
+		...item,
+		id: "extra",
+		record: { ...item.record, id: "extra", parent: "notice" },
+	};
+	for (const items of [
+		[broken, item],
+		[item, broken],
+	]) {
+		const saved = advance(start(), page("gap", items), grant);
+		const row = inspect(saved, grant).rows[0];
+		expect(row.receipt.study.observation).toEqual({ kind: "missing" });
+		expect(row.entries).toHaveLength(0);
+		expect(row.status).toBe("gap");
+		expect(row.samples).toHaveLength(2);
+		const mixed = advance(start(), page("mixed", [...items, child]), grant);
+		const current = inspect(mixed, grant).rows[0];
+		expect(current.receipt.study.observation).toEqual({
+			kind: "partial",
+			count: 0,
+			denominator: 1,
+			expected: 2,
+		});
+		expect(current.entries[0].ancestry).toBe("missing");
+		const replacement = { ...item, record: { ...item.record, revision: 2 } };
+		const repaired = advance(
+			mixed,
+			step("repair", { kind: "item", item: replacement }),
+			grant,
+		);
+		expect(
+			inspect(repaired, grant).rows[0].entries.find((e) => e.id === "extra")
+				?.ancestry,
+		).toBe("direct");
+		expect(inspect(repaired, grant).rows[0].receipt.study.observation).toEqual({
+			kind: "observed",
+			count: 0,
+			denominator: 2,
+		});
+	}
+});
+
+test("an empty terminal page after a sparse start closes a reconciled frame", () => {
+	const { start, page, item, grant } = setup();
+	const a = advance(start(), page("empty", [], "A"), grant);
+	const b = advance(a, page("data", [item], "B", "A"), grant);
+	const c = advance(b, page("end", [], null, "B"), grant);
+	expect(inspect(c, grant).rows[0].status).toBe("complete");
+});
+
+test("an invalid metric date is distinct from a publication date failure", () => {
+	const { start, grant, page, item } = setup();
+	const bad = {
+		...item,
+		record: { ...item.record, metric: { at: "bad", value: 1 } },
+	};
+	expect(
+		inspect(advance(start(), page("bad", [bad]), grant), grant).rows[0]
+			.samples[0].issue,
+	).toBe("metric");
+});
+
+test("a repeated phrase within one root does not add a family or imply a cross-root copy", () => {
+	const { registry, start, grant, item, page, steps } = setup();
+	registry.sources[0].expected[0] = ["notice", "extra"];
+	const extra = {
+		...item,
+		id: "extra",
+		record: { ...item.record, id: "extra" },
+	};
+	const state = advance(start(), page("two", [item, extra]), grant);
+	expect(
+		inspect(advance(state, steps[1], grant), grant).windows[0],
+	).toMatchObject({ families: ["desk", "field"], decision: "negative" });
 });

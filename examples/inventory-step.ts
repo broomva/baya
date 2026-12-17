@@ -10,7 +10,7 @@ try {
 		console.log(JSON.stringify({ registry, access: grant, step: steps[0] }));
 	} else {
 		const input = await Bun.stdin.json();
-		if (!!input.checkpoint === !!input.registry)
+		if (Object.hasOwn(input, "checkpoint") === Object.hasOwn(input, "registry"))
 			throw new Error("Supply exactly one checkpoint or registry");
 		const before = input.checkpoint ?? begin(input.registry, input.access);
 		const checkpoint =
