@@ -100,7 +100,11 @@ function label(x: unknown): x is string {
 	return typeof x === "string" && !!x.trim() && x === x.trim();
 }
 function unique(xs: string[]) {
-	return Array.isArray(xs) && xs.every(label) && new Set(xs).size === xs.length;
+	return (
+		Array.isArray(xs) &&
+		Array.from(xs).every(label) &&
+		new Set(xs).size === xs.length
+	);
 }
 function time(t: string) {
 	const n = Date.parse(t);
@@ -210,7 +214,7 @@ function authorize(r: Registry, a: Access) {
 		);
 		requireThat(
 			s.expected.length === r.windows.length &&
-				s.expected.every((x) => x === null || unique(x)),
+				Array.from(s.expected).every((x) => x === null || unique(x)),
 			"Invalid manifest",
 		);
 	}
@@ -302,8 +306,7 @@ function latest(l: Lane) {
 				);
 			continue;
 		}
-		if (c.record && c.record.revision >= (failedRevision.get(c.id) ?? 0))
-			unresolved.delete(c.id);
+
 		const old = valid.get(c.id);
 		requireThat(c.record, "Invalid record");
 		if (!old?.record || old.record.revision < c.record.revision)
@@ -323,7 +326,13 @@ function latest(l: Lane) {
 		}
 	}
 	// Retain every sample, but only resolved IDs can supply evidence or parents.
-	for (const id of unresolved) valid.delete(id);
+	// Compare the highest verified and failed revisions only after seeing all routes.
+	for (const id of unresolved) {
+		const best = valid.get(id)?.record;
+		if (best && best.revision >= (failedRevision.get(id) ?? 0))
+			unresolved.delete(id);
+		else valid.delete(id);
+	}
 	return { valid, unresolved };
 }
 
@@ -399,6 +408,19 @@ function fold(r: Registry, events: Event[], now: string) {
 	for (const event of events) {
 		const { step, at } = event;
 		const { operation, source, window, route, cursor, response: p } = step;
+		requireThat(
+			Object.keys(step).every((key) =>
+				[
+					"operation",
+					"source",
+					"window",
+					"route",
+					"cursor",
+					"response",
+				].includes(key),
+			),
+			"Unexpected step field",
+		);
 		requireThat(
 			label(operation) && !used.has(operation) && used.size < r.budget.requests,
 			"Operation or request budget",
@@ -486,7 +508,7 @@ function fold(r: Registry, events: Event[], now: string) {
 				p.items
 					.map((c) =>
 						c.record && label(c.record.body)
-							? ["body", normalize(c.record.body)]
+							? ["body", c.id, normalize(c.record.body)]
 							: ["id", c.id],
 					)
 					.map((v) => JSON.stringify(v))

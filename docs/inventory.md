@@ -72,14 +72,16 @@ Use one writer. There is no built-in persistence or cross-writer locking.
   Consecutive `unavailable` attempts exhaust the route's retry allowance
   before fallback from a fresh cursor. No fallback from `restricted`.
   Request and partition caps bound the journal. The page size limit rejects
-  oversize inputs. Repeated nonempty normalized page contents or any cursor cycle
+  oversize inputs. Repeated nonempty sets of item IDs and normalized bodies or any cursor cycle
   stop that route without claiming exhaustion. Preserve every accepted page.
 - **Evidence.** Each observation retains source context, operation, capture
   time, original candidate and issue. Verification checks ID, revision,
   author, publication partition, body and any dated metric. Only explicit
   parent IDs resolved in the same partition give direct links. Unresolved
   parents stay missing. Thread context alone gives no parent. Direct parent cycles are rejected. Unresolved IDs stay in samples but cannot count toward partial coverage or resolve parents. The highest
-  verified item revision wins. Same-revision snapshots retain the review
+  verified item revision wins. Compare it with the highest failed revision
+  for the same item and author across all routes. Only a higher failed
+  revision blocks that verified entry. A stub cannot erase it. Same-revision snapshots retain the review
   and newest metric independently of arrival order. Conflicting revisions,
   reviews or same-time metrics fail. Rebuild under a new registry revision
   for publication corrections. A source/item pair belongs to one partition,

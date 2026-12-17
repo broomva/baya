@@ -592,3 +592,87 @@ test("a repeated phrase within one root does not add a family or imply a cross-r
 		inspect(advance(state, steps[1], grant), grant).windows[0],
 	).toMatchObject({ families: ["desk", "field"], decision: "negative" });
 });
+
+test("revision resolution ignores arrival order and unrelated failed records", () => {
+	const { start, grant, item, page } = setup();
+	const verified = { ...item, record: { ...item.record, revision: 2 } };
+	for (const failed of [
+		{ id: item.id },
+		{ ...item, record: { ...item.record, body: "" } },
+		{ ...item, record: { ...item.record, author: "other", revision: 9 } },
+		{ ...item, record: { ...item.record, id: "other", revision: 9 } },
+	]) {
+		for (const items of [
+			[verified, failed],
+			[failed, verified],
+		]) {
+			const row = inspect(advance(start(), page("read", items), grant), grant)
+				.rows[0];
+			expect(row.status).toBe("complete");
+			expect(row.entries[0].record.revision).toBe(2);
+			expect(row.samples).toHaveLength(2);
+			expect(row.retryable).toEqual([]);
+		}
+	}
+});
+
+test("distinct IDs with identical text can fill a manifest across pages", () => {
+	const { registry, start, grant, item, page } = setup();
+	registry.sources[0].expected[0] = ["notice", "extra"];
+	const extra = {
+		...item,
+		id: "extra",
+		record: { ...item.record, id: "extra" },
+	};
+	const first = advance(start(), page("first", [item], "A"), grant);
+	const second = advance(first, page("second", [extra], null, "A"), grant);
+	expect(inspect(second, grant).rows[0].status).toBe("complete");
+});
+
+test("the maximum relevant revision decides retry eligibility", () => {
+	const { start, grant, item, page, step } = setup();
+	const good = { ...item, record: { ...item.record, revision: 2 } };
+	for (const revision of [2, 3]) {
+		const failed = { ...item, record: { ...item.record, revision, body: "" } };
+		for (const items of [
+			[good, failed],
+			[failed, good],
+		]) {
+			const state = advance(start(), page("records", items), grant);
+			const row = inspect(state, grant).rows[0];
+			expect(row.status).toBe(revision === 2 ? "complete" : "gap");
+			expect(row.retryable).toEqual(revision === 2 ? [] : [item.id]);
+			expect(row.entries.length).toBe(revision === 2 ? 1 : 0);
+			if (revision === 3) {
+				const fixed = advance(
+					state,
+					step("retry", {
+						kind: "item",
+						item: { ...item, record: { ...item.record, revision } },
+					}),
+					grant,
+				);
+				expect(inspect(fixed, grant).rows[0].status).toBe("complete");
+			}
+		}
+	}
+	const a = advance(start(), page("first", [item], "A"), grant);
+	const refresh = {
+		...item,
+		record: { ...item.record, metric: { at: grant.now, value: 8 } },
+	};
+	const b = advance(a, page("second", [refresh], null, "A"), grant);
+	expect(inspect(b, grant).rows[0].status).toBe("repeated");
+});
+
+test("malformed manifest and extra status payload cannot enter the journal", () => {
+	const { start, registry, grant, step } = setup();
+	registry.sources[0].access = "status";
+	const bad = {
+		...step("closed", { kind: "restricted" }),
+		items: [{ id: "notice" }],
+	};
+	expect(() => advance(start(), bad, grant)).toThrow("Unexpected step field");
+	registry.sources[0].expected = new Array(registry.windows.length);
+	expect(start).toThrow("manifest");
+});
