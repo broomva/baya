@@ -1,5 +1,10 @@
 import { createHash } from "node:crypto";
-import { type Access, type Observation, RunLedger } from "./observations";
+import {
+	type Access,
+	type Observation,
+	RunLedger,
+	validateRevisionGrant,
+} from "./observations";
 
 type Source = {
 	id: string;
@@ -72,6 +77,7 @@ type Lane = {
 	failures: number;
 	retries: Map<string, number>;
 	samples: Sample[];
+	pageEnd: boolean;
 	stop:
 		| "end"
 		| "restricted"
@@ -142,6 +148,7 @@ function ownership(r: Registry) {
 }
 
 function authorize(r: Registry, a: Access) {
+	validateRevisionGrant(a);
 	requireThat(
 		r.version === "inventory/v1" &&
 			label(r.question) &&
@@ -266,6 +273,7 @@ function empty(source: string, window: number): Lane {
 		failures: 0,
 		retries: new Map(),
 		samples: [],
+		pageEnd: false,
 		stop: null,
 	};
 }
@@ -479,8 +487,10 @@ function fold(r: Registry, events: Event[], now: string) {
 			);
 			if (p.next !== null && l.seen.includes(p.next)) l.stop = "cycle";
 			else if (l.contents.includes(signature)) l.stop = "repeated";
-			else if (p.next === null) l.stop = "end";
-			else {
+			else if (p.next === null) {
+				l.stop = "end";
+				l.pageEnd = true;
+			} else {
 				l.seen.push(p.next);
 				l.contents.push(signature);
 				l.cursor = p.next;
@@ -635,7 +645,7 @@ export function inspect(state: Checkpoint, access: Access) {
 			mirrorOf: s.mirrorOf,
 			window: l.window,
 			status,
-			pageEnd: l.stop === "end",
+			pageEnd: l.pageEnd,
 			route: path.route,
 			provider: path.provider,
 			cursor: l.cursor,

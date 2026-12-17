@@ -424,6 +424,10 @@ test("provider refusal during a post-end item retry pauses all sibling routes", 
 	).toThrow("Stopped");
 	const restricted = advance(gap, step("deny", { kind: "restricted" }), grant);
 	expect(inspect(restricted, grant).rows[0].status).toBe("restricted");
+	expect(inspect(restricted, grant).rows[0].pageEnd).toBe(true);
+	expect(inspect(restricted, grant).rows[0].retryable).toEqual([]);
+	const early = advance(start(), step("deny", { kind: "restricted" }), grant);
+	expect(inspect(early, grant).rows[0].pageEnd).toBe(false);
 });
 
 test("direct parent cycles fail across a page boundary without changing the checkpoint", () => {
@@ -489,4 +493,21 @@ test("targeted unavailable attempts do not advance or throttle other items", () 
 		pageEnd: true,
 	});
 	expect(result.rows[0].samples.at(-1)?.issue).toBe("unavailable");
+});
+
+test("numeric source IDs require a revision map before reading or recording anything", () => {
+	const { registry, grant, first } = setup();
+	registry.sources = [{ ...registry.sources[0], id: "0", revision: "1" }];
+	registry.required = ["desk"];
+	const good = { ...grant, revisions: { "0": "1" } };
+	const state = begin(registry, good);
+	const request = { ...first, source: "0" };
+	const saved = advance(state, request, good);
+	for (const malformed of [["1"], "1", null, Object.create({ "0": "1" })]) {
+		const denied = { ...grant, revisions: malformed };
+		expect(() => begin(registry, denied)).toThrow("revision grant");
+		expect(() => advance(state, request, denied)).toThrow("revision grant");
+		expect(() => advance(saved, request, denied)).toThrow("revision grant");
+		expect(() => inspect(saved, denied)).toThrow("revision grant");
+	}
 });

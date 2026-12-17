@@ -97,6 +97,14 @@ export function uniqueDocuments(study: Study) {
 	return value.kind === "observed" ? value.count : undefined;
 }
 
+export function validateRevisionGrant(access: Access) {
+	requireValid(
+		access.revisions &&
+			Object.getPrototypeOf(access.revisions) === Object.prototype,
+		"revision grant",
+	);
+}
+
 function canonical(input: Study, access: Access): Study {
 	const scope = label(input.scope);
 	requireValid(
@@ -112,11 +120,7 @@ function canonical(input: Study, access: Access): Study {
 		"time order",
 	);
 	requireValid(Array.isArray(input.sources) && input.sources.length, "sources");
-	requireValid(
-		access.revisions &&
-			Object.getPrototypeOf(access.revisions) === Object.prototype,
-		"revision grant",
-	);
+	validateRevisionGrant(access);
 	const seen = new Set<string>();
 	const sources = Array.from(input.sources, ({ source, revision }) => {
 		requireValid(!seen.has(label(source)), "source conflict");
