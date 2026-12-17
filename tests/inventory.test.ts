@@ -398,3 +398,49 @@ test("stdin runner resumes in a fresh process, refuses expired grants without st
 	expect(denied.exitCode).toBe(1);
 	expect(denied.stdout.length).toBe(0);
 });
+
+test("provider refusal during a post-end item retry pauses all sibling routes", () => {
+	const { grant, start, page, step, item, steps } = setup();
+	const gap = advance(start(), page("end", [{ id: item.id }]), grant);
+	const until = "2031-04-16T00:00:00.250Z";
+	const wait = step("throttle", { kind: "backoff", until });
+	const paused = advance(gap, wait, grant);
+	expect(inspect(paused, grant).rows[0]).toMatchObject({
+		status: "gap",
+		pageEnd: true,
+		retryable: [],
+	});
+	expect(() => advance(paused, steps[1], grant)).toThrow("backoff");
+	const next = { ...grant, now: until };
+	expect(advance(paused, steps[1], next).events).toHaveLength(3);
+	const recovered = advance(
+		paused,
+		step("finish", { kind: "item", item }),
+		next,
+	);
+	expect(inspect(recovered, next).rows[0].status).toBe("complete");
+	expect(() =>
+		advance(recovered, { ...wait, operation: "extra" }, next),
+	).toThrow("Stopped");
+	const restricted = advance(gap, step("deny", { kind: "restricted" }), grant);
+	expect(inspect(restricted, grant).rows[0].status).toBe("restricted");
+});
+
+test("direct parent cycles fail across a page boundary without changing the checkpoint", () => {
+	const { start, grant, item, page } = setup();
+	const child = (id: string, parent: string) => ({
+		id,
+		record: { ...item.record, id, parent, body: `${id} ${item.record.body}` },
+	});
+	const a = child("a", "b"),
+		b = child("b", "c"),
+		c = child("c", "a");
+	expect(() =>
+		advance(start(), page("pair", [a, child("b", "a")]), grant),
+	).toThrow("Parent cycle");
+	const saved = advance(start(), page("one", [a, b], "next"), grant);
+	expect(() => advance(saved, page("two", [c], null, "next"), grant)).toThrow(
+		"Parent cycle",
+	);
+	expect(saved.events).toHaveLength(1);
+});

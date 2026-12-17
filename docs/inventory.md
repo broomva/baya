@@ -55,7 +55,7 @@ Use one writer. There is no built-in persistence or cross-writer locking.
   expected author, read or status-only access and ordered provider routes.
   One root per family. A mirror declares its root and shares the family.
   Use disjoint, ordered, closed-to-collection intervals [start, end) in UTC
-  with whole seconds. A manifest lists expected IDs per source and window.
+  with seconds or milliseconds. A manifest lists expected IDs per source and window.
   Null means unknown. An empty array declares an empty frame.
 - **Step.** Select source and zero-based window, current route and cursor
   (initially null). A page supplies candidate IDs, optionally full records
@@ -64,7 +64,8 @@ Use one writer. There is no built-in persistence or cross-writer locking.
   status and pageEnd. Never reuse a cursor on a different route.
 - **Recovery.** A malformed record or unresolved candidate remains in
   samples. A targeted `item` response can retry that ID without advancing
-  the cursor, even after page end. A provider `backoff` blocks every route
+  the cursor, even after page end. A pending retry can still receive a
+  restriction or a cooldown after pagination stops. A provider `backoff` blocks every route
   on that provider until its UTC deadline. Other providers can proceed.
   Consecutive `unavailable` attempts exhaust the route's retry allowance
   before fallback from a fresh cursor. No fallback from `restricted`.
@@ -75,7 +76,7 @@ Use one writer. There is no built-in persistence or cross-writer locking.
   time, original candidate and issue. Verification checks ID, revision,
   author, publication partition, body and any dated metric. Only explicit
   parent IDs resolved in the same partition give direct links. Unresolved
-  parents stay missing. Thread context alone gives no parent. The highest
+  parents stay missing. Thread context alone gives no parent. Direct parent cycles are rejected. The highest
   verified item revision wins. Same-revision snapshots retain the review
   and newest metric independently of arrival order. Conflicting revisions,
   reviews or same-time metrics fail. Rebuild under a new registry revision

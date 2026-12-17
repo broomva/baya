@@ -100,7 +100,8 @@ function time(t: string) {
 	requireThat(
 		typeof t === "string" &&
 			Number.isFinite(n) &&
-			new Date(n).toISOString().replace(".000Z", "Z") === t,
+			(new Date(n).toISOString() === t ||
+				new Date(n).toISOString().replace(".000Z", "Z") === t),
 		"Invalid UTC date",
 	);
 	return n;
@@ -305,6 +306,21 @@ function latest(l: Lane) {
 	return { valid, unresolved };
 }
 
+function checkParents(l: Lane) {
+	const { valid } = latest(l);
+	const done = new Set<string>();
+	for (const id of valid.keys()) {
+		let current: string | undefined = id;
+		const path = new Set<string>();
+		while (current !== undefined && !done.has(current)) {
+			requireThat(!path.has(current), "Parent cycle");
+			path.add(current);
+			current = valid.get(current)?.record?.parent;
+		}
+		for (const seen of path) done.add(seen);
+	}
+}
+
 function append(
 	l: Lane,
 	s: Source,
@@ -336,7 +352,7 @@ function append(
 					hash(content) === hash(prior),
 					"Conflicting record revision",
 				);
-				if (x.metric && y.metric?.at === x.metric.at)
+				if (x.metric && y.metric && time(y.metric.at) === time(x.metric.at))
 					requireThat(x.metric.value === y.metric.value, "Metric conflict");
 			}
 		}
@@ -347,6 +363,7 @@ function append(
 			issue,
 		});
 	}
+	checkParents(l);
 }
 
 // Reconstruct only from the bounded journal. Checkpoints contain no credentials.
@@ -386,7 +403,13 @@ function fold(r: Registry, events: Event[], now: string) {
 		const until = blocked.get(path.provider);
 		requireThat(!until || time(until) <= last, "Provider backoff");
 		requireThat(
-			!l.stop || (l.stop === "end" && p.kind === "item"),
+			!l.stop ||
+				(l.stop === "end" &&
+					(p.kind === "item" ||
+						((p.kind === "backoff" || p.kind === "restricted") &&
+							[...latest(l).unresolved].some(
+								(id) => (l.retries.get(id) ?? 0) < r.budget.retries,
+							)))),
 			"Stopped partition",
 		);
 		requireThat(l.attempts < r.budget.perPartition, "Partition budget");
