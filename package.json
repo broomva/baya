@@ -6,7 +6,8 @@
 		".": "./src/replay.ts",
 		"./observations": "./src/observations.ts",
 		"./discovery": "./src/discovery.ts",
-		"./findings": "./src/findings.ts"
+		"./findings": "./src/findings.ts",
+		"./inventory": "./src/inventory.ts"
 	},
 	"license": "MIT",
 	"scripts": {
@@ -18,7 +19,8 @@
 		"demo": "bun examples/flow.ts",
 		"discover": "bun examples/discovery.ts",
 		"lineage": "bun evaluation/lineage/replay.ts",
-		"findings": "bun examples/findings.ts"
+		"findings": "bun examples/findings.ts",
+		"inventory": "bun examples/inventory.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",

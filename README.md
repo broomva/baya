@@ -116,3 +116,10 @@ after a worker commits its first result and exits before acknowledgment.
 Run `bun evaluation/retrieval/measure.ts` to compare exact, lexical and
 hybrid search. The [retrieval study](evaluation/retrieval/README.md) lists
 errors, local costs and the checks required before citing a passage.
+
+## Auditing a source inventory
+
+Run `bun run inventory` for synthetic museum and river reports.
+The [inventory guide](docs/inventory.md) shows how to resume one page at
+a time. The [backfill playbook](docs/backfill.md) covers source selection,
+fallbacks and blind spots. No live adapters are included.
