@@ -43,6 +43,7 @@ export type Candidate = {
 export type Page =
 	| { kind: "page"; items: Candidate[]; next: string | null }
 	| { kind: "item"; item: Candidate }
+	| { kind: "itemUnavailable"; id: string }
 	| { kind: "unavailable" | "restricted" }
 	| { kind: "backoff"; until: string };
 export type Step = {
@@ -276,7 +277,12 @@ function latest(l: Lane) {
 	for (const { candidate: c, issue } of l.samples) {
 		if (issue) {
 			unresolved.add(c.id);
-			if (c.record && Number.isSafeInteger(c.record.revision))
+			if (
+				c.record &&
+				c.record.id === c.id &&
+				issue !== "author" &&
+				Number.isSafeInteger(c.record.revision)
+			)
 				failedRevision.set(
 					c.id,
 					Math.max(failedRevision.get(c.id) ?? 0, c.record.revision),
@@ -337,7 +343,7 @@ function append(
 				const y = previous.candidate.record;
 				if (previous.issue || !y || y.id !== x.id) continue;
 				requireThat(
-					y.published === x.published,
+					time(y.published) === time(x.published),
 					"Publication correction requires rebuild",
 				);
 				if (y.revision !== x.revision) continue;
@@ -346,8 +352,8 @@ function append(
 						hash(previous.candidate.review) === hash(item.review),
 						"Review conflict",
 					);
-				const { metric: _, ...content } = x;
-				const { metric: __, ...prior } = y;
+				const { metric: _, published: _published, ...content } = x;
+				const { metric: __, published: _priorDate, ...prior } = y;
 				requireThat(
 					hash(content) === hash(prior),
 					"Conflicting record revision",
@@ -406,6 +412,7 @@ function fold(r: Registry, events: Event[], now: string) {
 			!l.stop ||
 				(l.stop === "end" &&
 					(p.kind === "item" ||
+						p.kind === "itemUnavailable" ||
 						((p.kind === "backoff" || p.kind === "restricted") &&
 							[...latest(l).unresolved].some(
 								(id) => (l.retries.get(id) ?? 0) < r.budget.retries,
@@ -414,8 +421,8 @@ function fold(r: Registry, events: Event[], now: string) {
 		);
 		requireThat(l.attempts < r.budget.perPartition, "Partition budget");
 		l.attempts++;
-		if (p.kind === "item") {
-			const id = p.item.id;
+		if (p.kind === "item" || p.kind === "itemUnavailable") {
+			const id = p.kind === "item" ? p.item.id : p.id;
 			const n = l.retries.get(id) ?? 0;
 			requireThat(
 				latest(l).unresolved.has(id) && n < r.budget.retries,
@@ -423,7 +430,14 @@ function fold(r: Registry, events: Event[], now: string) {
 			);
 			l.retries.set(id, n + 1);
 			claim(source, id, window);
-			append(l, s, r, event, [p.item]);
+			if (p.kind === "item") append(l, s, r, event, [p.item]);
+			else
+				l.samples.push({
+					operation,
+					candidate: { id },
+					captured: at,
+					issue: "unavailable",
+				});
 		} else if (p.kind === "restricted") {
 			requireThat(Object.keys(p).length === 1, "Unexpected restricted payload");
 			l.stop = "restricted";

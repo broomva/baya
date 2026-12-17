@@ -88,7 +88,7 @@ test("checkpoint restart is idempotent and grants are live", () => {
 test("candidate-only and malformed successful responses stay local to the item", () => {
 	const { grant, steps, start, item, step, page } = setup();
 	for (const invalid of [
-		{ id: "wrong" },
+		{ id: "wrong", revision: 8 },
 		{ author: "other" },
 		{ published: "bad" },
 		{ published: "2031-04-13T00:00:00Z" },
@@ -443,4 +443,50 @@ test("direct parent cycles fail across a page boundary without changing the chec
 		"Parent cycle",
 	);
 	expect(saved.events).toHaveLength(1);
+});
+
+test("equivalent publication instants deduplicate across fallback without losing original dates", () => {
+	const { start, grant, item, page, step } = setup();
+	const precise = {
+		...item,
+		record: {
+			...item.record,
+			published: item.record.published.replace("Z", ".000Z"),
+		},
+	};
+	let state = advance(start(), page("recent", [item], "A"), grant);
+	for (const op of ["fail1", "fail2"])
+		state = advance(state, step(op, { kind: "unavailable" }, "A"), grant);
+	const row = inspect(
+		advance(state, { ...page("copy", [precise]), route: "archive" }, grant),
+		grant,
+	).rows[0];
+	expect(row.status).toBe("complete");
+	expect(row.samples.map((x) => x.candidate.record?.published)).toEqual([
+		item.record.published,
+		precise.record.published,
+	]);
+	expect(row.entries).toHaveLength(1);
+});
+
+test("targeted unavailable attempts do not advance or throttle other items", () => {
+	const { grant, start, page, step, item } = setup();
+	const gap = advance(
+		start(),
+		page("end", [{ id: item.id }, { id: "other" }]),
+		grant,
+	);
+	const next = advance(
+		gap,
+		step("miss", { kind: "itemUnavailable", id: item.id }),
+		grant,
+	);
+	const result = inspect(next, grant);
+	expect(result.backoff).toEqual({});
+	expect(result.rows[0]).toMatchObject({
+		retryable: ["other"],
+		status: "gap",
+		pageEnd: true,
+	});
+	expect(result.rows[0].samples.at(-1)?.issue).toBe("unavailable");
 });

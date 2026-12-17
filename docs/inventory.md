@@ -64,7 +64,9 @@ Use one writer. There is no built-in persistence or cross-writer locking.
   status and pageEnd. Never reuse a cursor on a different route.
 - **Recovery.** A malformed record or unresolved candidate remains in
   samples. A targeted `item` response can retry that ID without advancing
-  the cursor, even after page end. A pending retry can still receive a
+  the cursor, even after page end. Use `{"kind":"itemUnavailable","id":"notice"}`
+  for a failed item request. It consumes only that item's retry allowance
+  and the common request budgets. A pending retry can still receive a
   restriction or a cooldown after pagination stops. A provider `backoff` blocks every route
   on that provider until its UTC deadline. Other providers can proceed.
   Consecutive `unavailable` attempts exhaust the route's retry allowance
