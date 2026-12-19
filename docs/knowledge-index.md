@@ -36,3 +36,6 @@ When the contract changes, update the example, tests and index together.
 [Source assessment](../.agents/skills/assess-sources/SKILL.md) → [backfill playbook](backfill.md)
 → [inventory guide](inventory.md) → [one-step runner](../examples/inventory-step.ts)
 → [coverage and restart tests](../tests/inventory.test.ts).
+
+[Social search pilot](../evaluation/treg/README.md) → [synthetic pages](../evaluation/treg/samples.ts)
+→ [response audit](../evaluation/treg/audit.ts) → [coverage tests](../tests/treg.test.ts).

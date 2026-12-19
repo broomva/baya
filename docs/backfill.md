@@ -64,3 +64,6 @@ A fallback needs its own permission and starts from its own first page.
 The executable profile models one order per route and a single shared
 scope. Multiple independent orders, alias reconciliation, fieldwork dates,
 rendering conflicts and sampling design remain reviewer responsibilities.
+
+See the [Treg pilot](../evaluation/treg/README.md) for a five-platform
+example of partial pages, missing dates and retry evidence.
