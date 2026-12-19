@@ -44,7 +44,12 @@ test("reject error envelopes, invalid IDs and schema drift", () => {
 		{ rows: [], partial: "false" },
 	])
 		expect(() => audit("instagram", body)).toThrow();
-	expect(() => audit("tiktok", { data: { search_item_list: [{}] } })).toThrow();
+	expect(() =>
+		audit("tiktok", { data: { search_item_list: [{}], has_more: 0 } }),
+	).toThrow("Expected object");
+	expect(() => audit("tiktok", { data: { search_item_list: [] } })).toThrow(
+		"Missing continuation flag",
+	);
 });
 
 test("continuations must be usable and failed requests are never empty pages", () => {
